@@ -1,104 +1,208 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Content of the account bottom sheet, opened by AccountDialogFragment.
+     The shop name stays at the top and the profile details scroll below it. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    app:cardCornerRadius="10dp" >
-
-    <TextView
-        android:id="@+id/textView13"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/armata"
-        android:text="User Account"
-        android:textColor="#000000"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/imageView5"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.052"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.38" />
+    android:layout_height="match_parent"
+    android:paddingTop="20dp">
 
     <ImageView
         android:id="@+id/imageView5"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="@null"
         android:src="@drawable/toyland"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.192" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/accountDialogShopName"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/andika"
+        android:gravity="bottom"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:minHeight="28dp"
         android:text="Toyland"
-        android:textColor="#000000"
-        android:textSize="20sp"
+        android:textColor="#DE000000"
+        android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView5"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintStart_toEndOf="@+id/imageView5"
+        app:layout_constraintTop_toTopOf="@+id/imageView5" />
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/textView13"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/andika"
+        android:includeFontPadding="false"
+        android:minHeight="28dp"
+        android:text="User Account"
+        android:textColor="#99000000"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="@+id/accountDialogShopName"
+        app:layout_constraintStart_toStartOf="@+id/accountDialogShopName"
+        app:layout_constraintTop_toBottomOf="@+id/accountDialogShopName" />
+
+    <View
+        android:id="@+id/accountHeaderLine"
         android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginBottom="32dp"
-        android:orientation="vertical"
-        android:padding="8dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="#E0E0E0"
+        app:layout_constraintTop_toBottomOf="@+id/textView13" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/accountDetailsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/accountDialogShopName">
+        app:layout_constraintTop_toBottomOf="@+id/accountHeaderLine">
 
-        <TextView
-            android:id="@+id/tvTotalPendingDeliveries"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:fontFamily="@font/merriweather"
-            android:text="Total Pending Deliveries: "
-            android:textColor="#000000" />
+            android:divider="@drawable/divider_section"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:showDividers="middle">
 
-        <TextView
-            android:id="@+id/tvTotalAcceptedDeliveries"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:fontFamily="@font/merriweather"
-            android:text="Total Accepted Deliveries:"
-            android:textColor="#000000" />
+            <LinearLayout style="@style/AccountSheetSection">
 
-        <TextView
-            android:id="@+id/textView14"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:fontFamily="@font/merriweather"
-            android:text="Total Payment Received:"
-            android:textColor="#000000" />
+                <TextView
+                    style="@style/AccountSheetTitle"
+                    android:text="Profile" />
 
-        <TextView
-            android:id="@+id/textView15"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:fontFamily="@font/merriweather"
-            android:text="Total Payment to be Received:"
-            android:textColor="#000000" />
-    </LinearLayout>
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Shop Name" />
+
+                    <TextView
+                        android:id="@+id/tvAccountShopName"
+                        style="@style/AccountSheetValue"
+                        android:text="Toyland" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Email" />
+
+                    <TextView
+                        android:id="@+id/tvAccountEmail"
+                        style="@style/AccountSheetValue"
+                        android:text="—" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Location" />
+
+                    <TextView
+                        android:id="@+id/tvAccountLocation"
+                        style="@style/AccountSheetValue"
+                        android:text="Satara" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Member Since" />
+
+                    <TextView
+                        android:id="@+id/tvAccountMemberSince"
+                        style="@style/AccountSheetValue"
+                        android:text="—" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Last Sign In" />
+
+                    <TextView
+                        android:id="@+id/tvAccountLastSignIn"
+                        style="@style/AccountSheetValue"
+                        android:text="—" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/AccountSheetSection">
+
+                <TextView
+                    style="@style/AccountSheetTitle"
+                    android:text="Deliveries" />
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Total Pending Deliveries" />
+
+                    <TextView
+                        android:id="@+id/tvTotalPendingDeliveries"
+                        style="@style/AccountSheetValue"
+                        android:text="—" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Total Accepted Deliveries" />
+
+                    <TextView
+                        android:id="@+id/tvTotalAcceptedDeliveries"
+                        style="@style/AccountSheetValue"
+                        android:text="—" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/AccountSheetSection">
+
+                <TextView
+                    style="@style/AccountSheetTitle"
+                    android:text="Payments" />
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Total Payment Received" />
+
+                    <TextView
+                        android:id="@+id/tvTotalPaymentReceived"
+                        style="@style/AccountSheetValue"
+                        android:text="—" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Total Payment to be Received" />
+
+                    <TextView
+                        android:id="@+id/tvTotalPaymentToBeReceived"
+                        style="@style/AccountSheetValue"
+                        android:text="—" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
