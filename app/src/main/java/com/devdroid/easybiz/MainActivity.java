@@ -5,10 +5,9 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 
-import com.devdroid.easybiz.authentication.StartActivity;
+import com.devdroid.easybiz.authentication.SessionManager;
 import com.devdroid.easybiz.codes.RequestCodes;
 import com.devdroid.easybiz.databaseParameters.FirebaseNodes;
 import com.devdroid.easybiz.dialogFragments.AccountDialogFragment;
@@ -20,11 +19,8 @@ import com.devdroid.easybiz.drawerActivities.ProvidersActivity;
 import com.devdroid.easybiz.drawerActivities.RecentPurchasesActivity;
 import com.devdroid.easybiz.drawerActivities.ToysActivity;
 
-import com.devdroid.easybiz.recyclerview.HomeAcceptedRecyclerViewAdapter;
-import com.devdroid.easybiz.recyclerview.HomePendingRecyclerViewAdapter;
 import com.devdroid.easybiz.recyclerview.ToysListAdapter;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.navigation.NavigationBarView;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
@@ -40,21 +36,17 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.FragmentManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.NavigationUI;
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.os.Handler;
-import android.os.Looper;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener{
 
@@ -66,12 +58,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     FirebaseAuth auth;
     FirebaseDatabase database;
     FragmentManager fragmentManager;
-    HomeAcceptedRecyclerViewAdapter homeAcceptedRecyclerViewAdapter;
-    HomePendingRecyclerViewAdapter homePendingRecyclerViewAdapter;
     Intent intent;
     NavigationView navigationViewMain;
     NotificationManager notificationManager;
-    RecyclerView mainActivityRecyclerView;
     TextView userEmailID,userShopName;
     Toolbar toolbar;
     ToysListAdapter toysListAdapter;
@@ -92,11 +81,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         auth= FirebaseAuth.getInstance();
 
         getReferences();
-        setAdapters();
         getManagers();
         setDrawerHeader();
-        cancelAlertDialog= buildDoYouWantToExitDialog();
-        signOutDialog=buildAreYouSureYouWantToSignOutDialog();
+        cancelAlertDialog= backPressExitDialog();
+        signOutDialog=backPressExitDialog();
         setSupportActionBar(toolbar);
         toggle= new ActionBarDrawerToggle(this,drawerLayout,R.string.open_navigation_drawer,R.string.close_navigation_drawer);
         drawerLayout.addDrawerListener(toggle);
@@ -126,26 +114,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 //            }
 //        });
 
-        mainActivityRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        mainActivityRecyclerView.setAdapter(homeAcceptedRecyclerViewAdapter);
-
-        bottomNavigationView.setOnItemSelectedListener(new NavigationBarView.OnItemSelectedListener() {
-            @Override
-            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-
-                switch (item.getItemId())
-                {
-                    case R.id.bottom_nav_accepted:
-                        mainActivityRecyclerView.setAdapter(homeAcceptedRecyclerViewAdapter);
-                        return true;
-                    case R.id.bottom_nav_pending:
-                        mainActivityRecyclerView.setAdapter(homePendingRecyclerViewAdapter);
-                        return true;
-                    default:
-                        return false;
-                }
-            }
-        });
+        // Opens the fragment whose id in navigation/main_navigation.xml matches the tapped tab
+        NavHostFragment navHostFragment= (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
+        NavigationUI.setupWithNavController(bottomNavigationView,navHostFragment.getNavController());
     }
 
     private void setDrawerHeader() {
@@ -165,9 +136,15 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 }
                 else
                 {
-                    Map<String, Object> user = (Map<String, Object>) snapshot.child(getIntent().getStringExtra(RequestCodes.INTENT_EXTRA_SHOP_NAME)).getValue();
-                    userShopName.setText(user.get(FirebaseNodes.SHOP_NAME).toString());
-                    userEmailID.setText(user.get(FirebaseNodes.EMAIL).toString());
+                    // Nobody is signed in, so there may be no shop name, or the shop may not be registered.
+                    // In that case leave the header as it is.
+                    String shopName = getIntent().getStringExtra(RequestCodes.INTENT_EXTRA_SHOP_NAME);
+                    if(!TextUtils.isEmpty(shopName) && snapshot.hasChild(shopName))
+                    {
+                        DataSnapshot user = snapshot.child(shopName);
+                        userShopName.setText(user.child(FirebaseNodes.SHOP_NAME).getValue(String.class));
+                        userEmailID.setText(user.child(FirebaseNodes.EMAIL).getValue(String.class));
+                    }
                 }
             }
 
@@ -183,66 +160,21 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
 
         Intent intent;
+
+        if(item.getItemId()==R.id.menu_toys) {open(ToysActivity.class);}
+        else if (item.getItemId()==R.id.menu_gifts){open(GiftsActivity.class);}
+        else if (item.getItemId()==R.id.menu_luxury){open(LuxuryActivity.class);}
+        else if (item.getItemId()==R.id.menu_about_us){open(AboutUsActivity.class);}
+        else if (item.getItemId()==R.id.menu_data_privacy){openDataPrivacyWeb();}
+        else if (item.getItemId()==R.id.menu_employees){open(EmployeeActivity.class);}
+        else if (item.getItemId()==R.id.menu_providers){open(ProvidersActivity.class);}
+        else if (item.getItemId()==R.id.menu_recent_orders){open(RecentPurchasesActivity.class);}
+        else if (item.getItemId()==R.id.menu_sign_out){confirmSignOut();}
+        else{}
         switch (item.getItemId())
         {
-            case R.id.menu_toys:
-                intent= new Intent(this, ToysActivity.class);
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
 
 
-            case R.id.menu_gifts:
-                intent = new Intent(this, GiftsActivity.class);
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
-
-
-            case R.id.menu_luxury:
-                intent= new Intent(this, LuxuryActivity.class);
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
-
-            case R.id.menu_about_us:
-                drawerLayout.closeDrawer(GravityCompat.START);
-                intent= new Intent(this, AboutUsActivity.class);
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
-
-            case R.id.menu_data_privacy:
-                intent= new Intent(Intent.ACTION_VIEW);
-                intent.setData(Uri.parse(url));
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
-
-            case  R.id.menu_sign_out:
-                auth.signOut();
-                finish();
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(new Intent(this, StartActivity.class));
-                return true;
-
-            case R.id.menu_employees:
-                intent= new Intent(this, EmployeeActivity.class);
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
-
-            case R.id.menu_providers:
-                intent= new Intent(this, ProvidersActivity.class);
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
-
-            case R.id.menu_recent_purchases:
-                intent= new Intent(this, RecentPurchasesActivity.class);
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(intent);
-                return true;
 
 
             default:
@@ -251,11 +183,36 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
     }
 
+    private void confirmSignOut(){
 
+        drawerLayout.closeDrawer(GravityCompat.START);
+        View signoutDialogView = getLayoutInflater().inflate(R.layout.dialog_signout,null);
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(signoutDialogView).create();
+
+        signoutDialogView.findViewById(R.id.btnConfirmSignOut).setOnClickListener((view)->{
+            SessionManager.signOut(this);
+            dialog.dismiss();
+        });
+
+        signoutDialogView.findViewById(R.id.btnCancelSignOut).setOnClickListener((view)->{
+            dialog.dismiss();
+        });
+
+
+        dialog.show();
+
+    }
+
+    private void open(Class<?> screen){
+        drawerLayout.closeDrawer(GravityCompat.START);
+        startActivity(new Intent(this,screen));
+    }
+
+    private void openDataPrivacyWeb(){
+
+    }
     @Override
     public void onBackPressed() {
-
-
         if(drawerLayout.isDrawerOpen(GravityCompat.START))
         {
             drawerLayout.closeDrawer(GravityCompat.START);
@@ -313,31 +270,14 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         toolbar= findViewById(R.id.toolbar);
         drawerLayout= findViewById(R.id.drawer_layout);
         navigationViewMain= findViewById(R.id.navigation_view_main);
-        mainActivityRecyclerView= findViewById(R.id.recyclerView);
         bottomNavigationView= findViewById(R.id.main_bottom_navigation);
-        mainActivityRecyclerView.setScrollBarStyle(View.SCROLLBARS_INSIDE_INSET);
     }
 
-    private void setAdapters()
-    {
-        mainActivityRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        homePendingRecyclerViewAdapter= new HomePendingRecyclerViewAdapter(this);
-        homeAcceptedRecyclerViewAdapter= new HomeAcceptedRecyclerViewAdapter(this);
-    }
-
-    private AlertDialog.Builder buildDoYouWantToExitDialog()
+    private AlertDialog.Builder backPressExitDialog()
     {
         AlertDialog.Builder builder= new AlertDialog.Builder(this);
         return builder.setTitle("Exit!")
                 .setMessage("Are you sure you want to exit ?");
-    }
-
-
-    public  AlertDialog.Builder buildAreYouSureYouWantToSignOutDialog()
-    {
-        return new AlertDialog.Builder(this)
-                .setTitle("Sign Out ?")
-                .setMessage("Are you Sure you want to Sign Out ?");
     }
 
 
