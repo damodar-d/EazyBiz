@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One online order in fragment_online_order.xml. Tapping it opens detailed_online_order.xml.
+     The line at the bottom separates it from the next order. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:foreground="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/order_status_background"
+                android:backgroundTint="@color/purple_100"
+                android:contentDescription="@null"
+                android:padding="10dp"
+                app:srcCompat="@drawable/ic_shop_light"
+                app:tint="@color/purple_500" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/cartOrderNumber"
+                    style="@style/OrderTitle"
+                    tools:text="Order #1024" />
+
+                <TextView
+                    android:id="@+id/cartOrderDate"
+                    style="@style/OrderLabel"
+                    tools:text="Placed on 17 Dec 2026" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/cartOrderDealer"
+            style="@style/OrderValue"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textStyle="bold"
+            tools:text="Satara Distributors" />
+
+        <TextView
+            android:id="@+id/cartOrderProducts"
+            style="@style/OrderValue"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            tools:text="Barbie Doll, Gift Box, Racing Car" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/order_status_background"
+            android:backgroundTint="@color/gray_100"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/OrderLabel"
+                    android:gravity="center"
+                    android:text="Total Items" />
+
+                <TextView
+                    android:id="@+id/cartOrderTotalItems"
+                    style="@style/OrderValue"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:textStyle="bold"
+                    tools:text="5 items" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#E0E0E0" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/OrderLabel"
+                    android:gravity="center"
+                    android:text="Payment Mode" />
+
+                <TextView
+                    android:id="@+id/cartOrderPaymentMode"
+                    style="@style/OrderValue"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:textStyle="bold"
+                    tools:text="UPI" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#E0E0E0" />
+
+            <!-- Shows a dash until the order has a payment status -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/OrderLabel"
+                    android:gravity="center"
+                    android:text="Payment Status" />
+
+                <TextView
+                    android:id="@+id/paymentStatus"
+                    style="@style/OrderValue"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:hint="—"
+                    android:textStyle="bold"
+                    tools:text="Paid" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/OrderRowLabel"
+                android:text="Total Payment" />
+
+            <TextView
+                android:id="@+id/cartOrderTotalPayment"
+                style="@style/OrderTitle"
+                android:layout_width="wrap_content"
+                android:textColor="@color/purple_500"
+                android:textSize="18sp"
+                tools:text="₹5,595" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/gray_300" />
+</FrameLayout>

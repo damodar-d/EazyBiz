@@ -22,7 +22,7 @@
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar_for_activity_recent_purchases"
                 android:layout_width="match_parent"
-                app:title="Recent Purchases"
+                app:title="Recent Orders"
                 app:titleTextColor="@color/white"
                 android:foregroundTint="@color/white"
                 android:layout_height="wrap_content"

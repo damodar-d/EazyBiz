@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    android:id="@+id/drawer_layout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:fitsSystemWindows="true">
+
+
+
+    <!-- Takes focus itself so the keyboard doesn't open with the screen -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical">
+
+        <include layout="@layout/toolbar_activity_luxury"/>
+
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/searchLuxury"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/search_bar_background"
+            app:iconifiedByDefault="false"
+            app:queryBackground="@android:color/transparent"
+            app:queryHint="Search luxury products" />
+
+        <!-- Except for "All", a chip shows the products whose product_type in Firebase is the same as its text -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/luxuryTypeChips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="8dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAll"
+                    style="@style/FilterChip"
+                    android:checked="true"
+                    android:text="All" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWatches"
+                    style="@style/FilterChip"
+                    android:text="Watches" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPerfumes"
+                    style="@style/FilterChip"
+                    android:text="Perfumes" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipToys"
+                    style="@style/FilterChip"
+                    android:text="Toys" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipJewellery"
+                    style="@style/FilterChip"
+                    android:text="Jewellery" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipHandbags"
+                    style="@style/FilterChip"
+                    android:text="Handbags" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/luxury_recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_apparel" />
+    </LinearLayout>
+
+
+    <com.google.android.material.navigation.NavigationView
+        android:layout_width="wrap_content"
+        android:fitsSystemWindows="true"
+        android:layout_height="match_parent"
+        app:menu="@menu/drawer_main"
+        app:headerLayout="@layout/drawer_header"
+        android:layout_gravity="start"
+        android:id="@+id/navigation_view_main"/>
+
+
+
+</androidx.drawerlayout.widget.DrawerLayout>
