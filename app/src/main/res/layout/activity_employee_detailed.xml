@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Details of one employee, shown by DetailedEmployeeActivity when an employee in the list is tapped.
+     The texts are samples until the employee's data is set in Java. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".drawerActivities.DetailedEmployeeActivity">
+
+
+    <ScrollView
+        android:id="@+id/employeeDetailsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_section"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:showDividers="middle">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/employeeDetailPhoto"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:background="#F4F4F4"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/placeholder_male" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/employeeDetailName"
+                            style="@style/AccountSheetValue"
+                            android:text="Ramesh Kumar"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/employeeDetailJob"
+                            style="@style/AccountSheetLabel"
+                            android:text="Sales Assistant"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <GridLayout
+                    android:id="@+id/employeeDetailGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:columnCount="2">
+
+                    <LinearLayout style="@style/EmployeeGridItem">
+
+                        <TextView
+                            style="@style/AccountSheetLabel"
+                            android:text="Due Salary" />
+
+                        <TextView
+                            android:id="@+id/employeeDetailDueSalary"
+                            style="@style/AccountSheetValue"
+                            android:text="No"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/EmployeeGridItem"
+                        android:layout_marginStart="8dp">
+
+                        <TextView
+                            style="@style/AccountSheetLabel"
+                            android:text="Late Marks" />
+
+                        <TextView
+                            android:id="@+id/employeeDetailLateMarks"
+                            style="@style/AccountSheetValue"
+                            android:text="4"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/EmployeeGridItem"
+                        android:layout_marginTop="8dp">
+
+                        <TextView
+                            style="@style/AccountSheetLabel"
+                            android:text="Leaves Taken" />
+
+                        <TextView
+                            android:id="@+id/employeeDetailLeavesTaken"
+                            style="@style/AccountSheetValue"
+                            android:text="2"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/EmployeeGridItem"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="8dp">
+
+                        <TextView
+                            style="@style/AccountSheetLabel"
+                            android:text="Leaves Left" />
+
+                        <TextView
+                            android:id="@+id/employeeDetailLeavesLeft"
+                            style="@style/AccountSheetValue"
+                            android:text="10"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </GridLayout>
+            </LinearLayout>
+
+            <!-- Salary -->
+            <LinearLayout style="@style/AccountSheetSection">
+
+                <TextView
+                    style="@style/AccountSheetTitle"
+                    android:text="Salary" />
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Monthly Salary" />
+
+                    <TextView
+                        android:id="@+id/employeeDetailMonthlySalary"
+                        style="@style/AccountSheetValue"
+                        android:text="₹18,000" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Salary Cut for Late Marks" />
+
+                    <TextView
+                        android:id="@+id/employeeDetailSalaryCut"
+                        style="@style/AccountSheetValue"
+                        android:text="₹250" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Other Details -->
+            <LinearLayout style="@style/AccountSheetSection">
+
+                <TextView
+                    style="@style/AccountSheetTitle"
+                    android:text="Other Details" />
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Phone Number" />
+
+                    <TextView
+                        android:id="@+id/employeeDetailPhone"
+                        style="@style/AccountSheetValue"
+                        android:text="98765 43210" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Joined On" />
+
+                    <TextView
+                        android:id="@+id/employeeDetailJoinedOn"
+                        style="@style/AccountSheetValue"
+                        android:text="12 Jun 2024" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
