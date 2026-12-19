@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Included in coordinator_main. Gravity and scroll behavior are read by that CoordinatorLayout. -->
+<com.google.android.material.bottomnavigation.BottomNavigationView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_bottom_navigation"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:layout_gravity="bottom"
+    android:background="@drawable/bottom_nav_background"
+    app:elevation="8dp"
+    app:itemTextAppearanceActive="@style/TextAppearance.MaterialComponents.Caption"
+    app:itemTextAppearanceInactive="@style/TextAppearance.MaterialComponents.Caption"
+    app:labelVisibilityMode="labeled"
+    app:layout_behavior="com.google.android.material.behavior.HideBottomViewOnScrollBehavior"
+    app:menu="@menu/bottom_nav_main" />
