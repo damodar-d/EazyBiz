@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One group of settings on a light gray background, included in fragment_settings.xml.
+     To add a setting, copy one of the rows and give it its own id. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/AccountSheetSection"
+    android:background="@color/gray_100"
+    android:paddingStart="0dp"
+    android:paddingEnd="0dp">
+
+    <TextView
+        style="@style/AccountSheetTitle"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="General Settings" />
+
+    <LinearLayout
+        android:id="@+id/settingsLanguage"
+        style="@style/AccountSheetRow"
+        android:background="?attr/selectableItemBackground"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            style="@style/AccountSheetValue"
+            android:text="Language" />
+
+        <TextView
+            style="@style/AccountSheetLabel"
+            android:layout_marginTop="4dp"
+            android:text="English" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/settingsCurrency"
+        style="@style/AccountSheetRow"
+        android:background="?attr/selectableItemBackground"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            style="@style/AccountSheetValue"
+            android:text="Currency" />
+
+        <TextView
+            style="@style/AccountSheetLabel"
+            android:layout_marginTop="4dp"
+            android:text="Indian Rupee (₹)" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/settingsDateFormat"
+        style="@style/AccountSheetRow"
+        android:background="?attr/selectableItemBackground"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            style="@style/AccountSheetValue"
+            android:text="Date Format" />
+
+        <TextView
+            style="@style/AccountSheetLabel"
+            android:layout_marginTop="4dp"
+            android:text="Day Month Year" />
+    </LinearLayout>
+</LinearLayout>
