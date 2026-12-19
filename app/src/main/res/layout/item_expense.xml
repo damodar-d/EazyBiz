@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One order in the recent purchases list. The grey of the root shows below the white content as the gap between orders. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EBEBEB">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="8dp"
+        android:background="@color/white"
+        android:padding="16dp">
+
+        <!-- Where the order was placed -->
+        <TextView
+            android:id="@+id/orderPlacedAt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/andika"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:textColor="#DE000000"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Table Top Fan" />
+
+        <TextView
+            android:id="@+id/orderDeliveryDateLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="@font/andika"
+            android:includeFontPadding="false"
+            android:text="Date of Purchase"
+            android:textColor="#99000000"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toStartOf="@+id/orderTotalPaymentLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/orderPlacedAt" />
+
+        <TextView
+            android:id="@+id/orderDeliveryDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/andika"
+            android:includeFontPadding="false"
+            android:textColor="#DE000000"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="@+id/orderDeliveryDateLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/orderDeliveryDateLabel"
+            tools:text="12 Dec 2023" />
+
+        <TextView
+            android:id="@+id/orderTotalPaymentLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/andika"
+            android:gravity="end"
+            android:includeFontPadding="false"
+            android:text="Total Payment"
+            android:textColor="#99000000"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@+id/orderDeliveryDateLabel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/orderDeliveryDateLabel" />
+
+        <TextView
+            android:id="@+id/orderTotalPayment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/andika"
+            android:gravity="end"
+            android:includeFontPadding="false"
+            android:textColor="#DE000000"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintBaseline_toBaselineOf="@+id/orderDeliveryDate"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/orderTotalPaymentLabel"
+            tools:text="₹12,500" />
+
+        <TextView
+            android:id="@+id/textView9"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="TextView"
+            app:layout_constraintTop_toBottomOf="@+id/orderDeliveryDate"
+            tools:layout_editor_absoluteX="40dp" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>
