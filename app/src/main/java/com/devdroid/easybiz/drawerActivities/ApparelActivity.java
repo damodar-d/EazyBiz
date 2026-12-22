@@ -1,6 +1,5 @@
 package com.devdroid.easybiz.drawerActivities;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
@@ -8,51 +7,55 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 
 import com.devdroid.easybiz.R;
-import com.devdroid.easybiz.model.Gift;
 import com.devdroid.easybiz.model.Luxury;
-import com.devdroid.easybiz.recyclerview.GiftsRecyclerViewAdapter;
-import com.devdroid.easybiz.recyclerview.LuxuryRecyclerViewAdapter;
+import com.devdroid.easybiz.recyclerview.ApparelRecyclerViewAdapter;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+import com.google.android.material.tabs.TabLayout;
 
 import java.util.ArrayList;
 
-public class LuxuryActivity extends AppCompatActivity {
+public class ApparelActivity extends AppCompatActivity {
+
+    private final String TAB_ALL = "all";
+    private final String TAB_APPAREL_TYPE_MEN = "men";
+    private final String TAB_APPAREL_TYPE_WOMEN = "women";
+    private final String TAB_APPAREL_TYPE_KIDS = "kids";
+
+    private String currentlySelectedGender = "";
 
     Toolbar toolbar;
-    ArrayList<Luxury> luxuryItemsList;
-    DatabaseReference luxuryNode;
-    LuxuryRecyclerViewAdapter luxuryRecyclerViewAdapter;
-    private RecyclerView luxuryRecyclerView;
-    private SearchView searchLuxury;
-    private ChipGroup luxuryTypeChips;
+
+    ArrayList<Luxury> apparelItemsList;
+    ApparelRecyclerViewAdapter apparelRecyclerViewAdapter;
+    private RecyclerView apparelRecyclerView;
+    private SearchView apparelItemsSearchView;
+    private ChipGroup apparelTypeChips;
+    private TabLayout tabLayout;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_luxury);
+        setContentView(R.layout.activity_apparel);
 
 
         initViews();
-        getReferences();
         setSupportActionBar(toolbar);
+        setRecyclerViewAdapter();
+        setRecyclerViewLayoutManager();
+        setChipsForTabs(TAB_ALL);
+        showMatchingItems();
 
         toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                LuxuryActivity.this.finish();
+                ApparelActivity.this.finish();
             }
         });
 
-        searchLuxury.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+        apparelItemsSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
                 return false;
@@ -65,97 +68,150 @@ public class LuxuryActivity extends AppCompatActivity {
             }
         });
 
-        luxuryTypeChips.setOnCheckedChangeListener(new ChipGroup.OnCheckedChangeListener() {
+
+        apparelTypeChips.setOnCheckedChangeListener((group, checkedId) -> {
+            showMatchingItems();
+        });
+
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
-            public void onCheckedChanged(ChipGroup group, int checkedId) {
-                showMatchingItems();
+            public void onTabSelected(TabLayout.Tab tab) {
+                int position = tab.getPosition();
+                if(position==0){
+                    apparelItemsSearchView.setQueryHint("Search All Apparels...");
+                    setChipsForTabs(TAB_ALL);
+                }
+                if(position==1){
+                    currentlySelectedGender="Men";
+                    apparelItemsSearchView.setQueryHint("Search Apparels for Men...");
+                    setChipsForTabs(TAB_APPAREL_TYPE_MEN);
+                }
+                if(position==2){
+                    currentlySelectedGender="Women";
+                    apparelItemsSearchView.setQueryHint("Search Apparels for Women...");
+                    setChipsForTabs(TAB_APPAREL_TYPE_WOMEN);}
+                if(position==3){
+                    currentlySelectedGender="Kids";
+                    apparelItemsSearchView.setQueryHint("Search Apparels for Kids...");
+                    setChipsForTabs(TAB_APPAREL_TYPE_KIDS);}
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
             }
         });
 
 
-
-        luxuryItemsList= new ArrayList<>();
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                luxuryNode.addValueEventListener(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-
-                        luxuryItemsList.clear();
-                        for(DataSnapshot snapshot1: snapshot.getChildren())
-                        {
-                            Log.i("Abhiram", "onDataChange: "+Thread.currentThread().getName());
-                            Luxury luxury= snapshot1.getValue(Luxury.class);
-                            luxuryItemsList.add(luxury);
-                        }
-                        setAdapter();
-                        setManager();
-                        showMatchingItems();
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-
-                    }
-                });
-            }
-        }).start();
     }
 
     // Applies the selected chip and the search text together
     private void showMatchingItems()
     {
         // The adapter is created when the items arrive from Firebase
-        if(luxuryRecyclerViewAdapter==null)
-        {
+        if(apparelRecyclerViewAdapter ==null) {
             return;
         }
 
         String type= null;
-        int checkedId= luxuryTypeChips.getCheckedChipId();
+        int checkedId= apparelTypeChips.getCheckedChipId();
         if(checkedId!=View.NO_ID && checkedId!=R.id.chipAll)
         {
             Chip chip= findViewById(checkedId);
             type= chip.getText().toString();
-        }
-        luxuryRecyclerViewAdapter.filter(type,searchLuxury.getQuery().toString());
-        luxuryRecyclerView.scrollToPosition(0);
-    }
-
-    private void setManager() {
-        luxuryRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-    }
-
-    private void setAdapter() {
-
-        luxuryRecyclerViewAdapter= new LuxuryRecyclerViewAdapter(this,luxuryItemsList);
-        luxuryRecyclerView.setAdapter(luxuryRecyclerViewAdapter);
-    }
-
-    private void getReferences() {
-
-        Thread thread= new Thread(new Runnable() {
-            @Override
-            public void run() {
-
-                luxuryNode= FirebaseDatabase.getInstance().getReference("Luxury");
+            if(!currentlySelectedGender.isEmpty()){
+                apparelItemsSearchView.setQueryHint("Search "+type+" for "+currentlySelectedGender+"...");
             }
-        });
-        thread.start();
-        try {
-            thread.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+
         }
+        apparelRecyclerViewAdapter.filter(type, apparelItemsSearchView.getQuery().toString());
+        apparelRecyclerView.scrollToPosition(0);
     }
+
+    private void setRecyclerViewLayoutManager() {
+        apparelRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+    }
+
+    private void setRecyclerViewAdapter() {
+        apparelItemsList = new ArrayList<>();
+        apparelRecyclerViewAdapter = new ApparelRecyclerViewAdapter(this, apparelItemsList);
+        apparelRecyclerView.setAdapter(apparelRecyclerViewAdapter);
+    }
+
 
     private void initViews()
     {
         toolbar= findViewById(R.id.toolbar_for_activity_luxury);
-        luxuryRecyclerView= findViewById(R.id.luxury_recyclerView);
-        searchLuxury= findViewById(R.id.searchLuxury);
-        luxuryTypeChips= findViewById(R.id.luxuryTypeChips);
+        tabLayout = findViewById(R.id.apparelTabs);
+        apparelRecyclerView = findViewById(R.id.luxury_recyclerView);
+        apparelItemsSearchView = findViewById(R.id.apparelSearchView);
+        apparelTypeChips = findViewById(R.id.apparelTypeChips);
+    }
 
+    private void setChipsForTabs(String tabSelected){
+
+
+        if(tabSelected.equals(TAB_APPAREL_TYPE_MEN)){
+            String[] menApparelTypes = getResources().getStringArray(R.array.men);
+            apparelTypeChips.removeAllViews();
+            Chip c = (Chip) getLayoutInflater().inflate(R.layout.chip_apparel_type, apparelTypeChips, false);
+            int viewID = View.generateViewId();
+            c.setId(viewID);
+            c.setText("All");
+            apparelTypeChips.addView(c);
+            c.setChecked(true);
+            for(String apparelCategory: menApparelTypes){
+                Chip chip = (Chip) getLayoutInflater().inflate(R.layout.chip_apparel_type, apparelTypeChips, false);
+                chip.setId(View.generateViewId());
+                chip.setId(View.generateViewId());
+                chip.setText(apparelCategory);
+                apparelTypeChips.addView(chip);
+            }
+        }
+        else if(tabSelected.equals(TAB_APPAREL_TYPE_WOMEN)){
+            String[] womenApparelTypes = getResources().getStringArray(R.array.women);
+            apparelTypeChips.removeAllViews();
+            Chip c = (Chip) getLayoutInflater().inflate(R.layout.chip_apparel_type, apparelTypeChips, false);
+            int viewID = View.generateViewId();
+            c.setId(viewID);
+            c.setText("All");
+            apparelTypeChips.addView(c);
+            c.setChecked(true);
+            for(String apparelCategory: womenApparelTypes){
+                Chip chip = (Chip) getLayoutInflater().inflate(R.layout.chip_apparel_type, apparelTypeChips, false);
+                chip.setId(View.generateViewId());
+                chip.setText(apparelCategory);
+                apparelTypeChips.addView(chip);
+            }
+        }
+        else if(tabSelected.equals(TAB_APPAREL_TYPE_KIDS)){
+            String[] kidsApparelTypes = getResources().getStringArray(R.array.child);
+            apparelTypeChips.removeAllViews();
+            Chip c = (Chip) getLayoutInflater().inflate(R.layout.chip_apparel_type, apparelTypeChips, false);
+            int viewID = View.generateViewId();
+            c.setId(viewID);
+            c.setText("All");
+            apparelTypeChips.addView(c);
+            c.setChecked(true);
+            for(String apparelCategory: kidsApparelTypes){
+                Chip chip = (Chip) getLayoutInflater().inflate(R.layout.chip_apparel_type, apparelTypeChips, false);
+                chip.setId(View.generateViewId());
+                chip.setText(apparelCategory);
+                apparelTypeChips.addView(chip);
+            }
+        }
+        else{
+            Chip c = (Chip) getLayoutInflater().inflate(R.layout.chip_apparel_type, apparelTypeChips, false);
+            int viewID = View.generateViewId();
+            c.setId(viewID);
+            c.setText("All");
+            apparelTypeChips.addView(c);
+            c.setChecked(true);
+        }
     }
 }
