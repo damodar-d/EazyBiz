@@ -19,10 +19,48 @@
         android:focusableInTouchMode="true"
         android:orientation="vertical">
 
-        <include layout="@layout/toolbar_activity_luxury"/>
+        <include layout="@layout/toolbar_activity_apparel"/>
+
+        <!-- Same colour and elevation as the toolbar, so the two look like one header -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/apparelTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/purple_700"
+            android:elevation="4dp"
+            app:tabGravity="fill"
+            app:tabIndicatorColor="@color/white"
+            app:tabIndicatorHeight="3dp"
+            app:tabMode="fixed"
+            app:tabPaddingEnd="4dp"
+            app:tabPaddingStart="4dp"
+            app:tabSelectedTextColor="@color/white"
+            app:tabTextAppearance="@style/TextAppearance.MaterialComponents.Subtitle2"
+            app:tabTextColor="#B3FFFFFF">
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="All" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Men" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Women" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kids" />
+        </com.google.android.material.tabs.TabLayout>
 
         <androidx.appcompat.widget.SearchView
-            android:id="@+id/searchLuxury"
+            android:id="@+id/apparelSearchView"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginStart="16dp"
@@ -32,7 +70,7 @@
             android:background="@drawable/search_bar_background"
             app:iconifiedByDefault="false"
             app:queryBackground="@android:color/transparent"
-            app:queryHint="Search luxury products" />
+            app:queryHint="Search All Apparels..." />
 
         <!-- Except for "All", a chip shows the products whose product_type in Firebase is the same as its text -->
         <HorizontalScrollView
@@ -45,7 +83,7 @@
             android:scrollbars="none">
 
             <com.google.android.material.chip.ChipGroup
-                android:id="@+id/luxuryTypeChips"
+                android:id="@+id/apparelTypeChips"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:chipSpacingHorizontal="8dp"
@@ -53,36 +91,7 @@
                 app:singleLine="true"
                 app:singleSelection="true">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipAll"
-                    style="@style/FilterChip"
-                    android:checked="true"
-                    android:text="All" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipWatches"
-                    style="@style/FilterChip"
-                    android:text="Watches" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipPerfumes"
-                    style="@style/FilterChip"
-                    android:text="Perfumes" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipToys"
-                    style="@style/FilterChip"
-                    android:text="Toys" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipJewellery"
-                    style="@style/FilterChip"
-                    android:text="Jewellery" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHandbags"
-                    style="@style/FilterChip"
-                    android:text="Handbags" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
