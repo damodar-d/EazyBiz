@@ -20,23 +20,23 @@
             android:layout_height="match_parent">
 
             <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar_for_activity_recent_purchases"
+                android:id="@+id/toolbar_for_activity_expenses"
                 android:layout_width="match_parent"
-                app:title="Recent Orders"
-                app:titleTextColor="@color/white"
-                android:foregroundTint="@color/white"
                 android:layout_height="wrap_content"
+                android:background="@color/purple_700"
                 android:minHeight="?attr/actionBarSize"
                 android:theme="?attr/actionBarTheme"
+                app:contentInsetStartWithNavigation="0dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.0"
                 app:layout_scrollFlags="scroll|enterAlways"
+                app:navigationContentDescription="Back"
                 app:navigationIcon="@drawable/ic_back_white"
-                android:background="@drawable/activity_custom_toolbar_background"/>
+                app:title="Business Expenses"
+                app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                app:titleTextColor="@color/white" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.appbar.AppBarLayout>

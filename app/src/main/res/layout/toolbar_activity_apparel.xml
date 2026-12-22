@@ -36,7 +36,7 @@
                 app:layout_scrollFlags="scroll|enterAlways"
                 app:navigationContentDescription="Back"
                 app:navigationIcon="@drawable/ic_back_white"
-                app:title="Luxury Items Inventory"
+                app:title="Apparels Inventory"
                 app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6"
                 app:titleTextColor="@color/white" />
 
