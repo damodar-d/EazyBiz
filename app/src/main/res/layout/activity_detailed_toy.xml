@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Details of one toy, shown by DetailedToyActivity when the arrow below a toy is tapped. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".drawerActivities.DetailedToyActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_for_detailed_toy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/purple_700"
+        android:minHeight="?attr/actionBarSize"
+        app:contentInsetStartWithNavigation="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationContentDescription="Back"
+        app:navigationIcon="@drawable/ic_back_white"
+        app:title="Toy Details"
+        app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+        app:titleTextColor="@color/white" />
+
+    <ScrollView
+        android:id="@+id/toyDetailsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar_for_detailed_toy">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_section"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:showDividers="middle">
+
+            <!-- The toy and its price -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Hidden when the toy has no picture -->
+                <ImageView
+                    android:id="@+id/toyDetailImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="280dp"
+                    android:background="#F4F4F4"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    tools:src="@drawable/baribie_doll" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/toyDetailName"
+                        style="@style/AccountSheetValue"
+                        android:fontFamily="@font/capriola"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        tools:text="Barbie Doll" />
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:layout_marginTop="12dp"
+                        android:text="Price" />
+
+                    <TextView
+                        android:id="@+id/toyDetailPrice"
+                        style="@style/AccountSheetValue"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        tools:text="₹1,499" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Type and stock -->
+            <LinearLayout style="@style/AccountSheetSection">
+
+                <TextView
+                    style="@style/AccountSheetTitle"
+                    android:text="Product Details" />
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Category" />
+
+                    <TextView
+                        android:id="@+id/toyDetailType"
+                        style="@style/AccountSheetValue"
+                        tools:text="Dolls" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AccountSheetRow">
+
+                    <TextView
+                        style="@style/AccountSheetLabel"
+                        android:text="Stock" />
+
+                    <TextView
+                        android:id="@+id/toyDetailStock"
+                        style="@style/AccountSheetValue"
+                        tools:text="12 in stock" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Hidden when the toy has no description -->
+            <LinearLayout
+                android:id="@+id/toyDescriptionSection"
+                style="@style/AccountSheetSection"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    style="@style/AccountSheetTitle"
+                    android:text="Description" />
+
+                <TextView
+                    android:id="@+id/toyDetailDescription"
+                    style="@style/AccountSheetValue"
+                    android:lineSpacingExtra="4dp"
+                    android:textSize="15sp"
+                    tools:text="Imported Barbie doll from the United States" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
